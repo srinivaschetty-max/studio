@@ -23,6 +23,7 @@ export function PredictionForm({ slotId }: PredictionFormProps) {
   const [state, formAction] = useActionState(getPrediction, initialState);
   const { toast } = useToast();
   const [selectedDate, setSelectedDate] = useState<Date | undefined>();
+  const [selectedTime, setSelectedTime] = useState('');
   
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -42,6 +43,7 @@ export function PredictionForm({ slotId }: PredictionFormProps) {
       <form action={formAction}>
         <input type="hidden" name="slotId" value={slotId} />
         {selectedDate && <input type="hidden" name="date" value={selectedDate.toISOString()} />}
+        <input type="hidden" name="time" value={selectedTime} />
         <CardHeader>
           <CardTitle>Predict Availability</CardTitle>
           <CardDescription>
@@ -78,7 +80,14 @@ export function PredictionForm({ slotId }: PredictionFormProps) {
             </div>
             <div className="space-y-2">
               <Label htmlFor="time">Time</Label>
-              <Input id="time" name="time" type="time" required />
+              <Input 
+                id="time" 
+                name="time" 
+                type="time" 
+                required 
+                value={selectedTime}
+                onChange={(e) => setSelectedTime(e.target.value)}
+              />
             </div>
           </div>
         </CardContent>
