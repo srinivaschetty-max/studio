@@ -1,6 +1,6 @@
 import { getSlot } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import { PredictionForm } from '@/components/prediction-form';
+import { PredictionDisplay } from '@/components/prediction-display';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type SlotDetailPageProps = {
@@ -42,7 +42,7 @@ export default async function SlotDetailPage({ params }: SlotDetailPageProps) {
             )}
           </CardContent>
         </Card>
-        <PredictionForm slotId={slot.id} />
+        <PredictionDisplay slotId={slot.id} />
       </div>
     </div>
   );
