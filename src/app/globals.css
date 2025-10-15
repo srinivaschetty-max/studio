@@ -51,6 +51,26 @@ body {
     --level-d-foreground: 25 95% 20%;
     --level-e: 340 95% 96.1%;
     --level-e-foreground: 340 95% 20%;
+    --level-f: 190 95% 96.1%;
+    --level-f-foreground: 190 95% 20%;
+    --level-g: 220 85% 96.1%;
+    --level-g-foreground: 220 85% 20%;
+    --level-h: 250 75% 96.1%;
+    --level-h-foreground: 250 75% 20%;
+    --level-i: 280 65% 96.1%;
+    --level-i-foreground: 280 65% 20%;
+    --level-j: 310 55% 96.1%;
+    --level-j-foreground: 310 55% 20%;
+    --level-k: 0 95% 96.1%;
+    --level-k-foreground: 0 95% 20%;
+    --level-l: 60 90% 96.1%;
+    --level-l-foreground: 60 90% 20%;
+    --level-m: 90 80% 96.1%;
+    --level-m-foreground: 90 80% 20%;
+    --level-n: 120 70% 96.1%;
+    --level-n-foreground: 120 70% 20%;
+    --level-o: 150 60% 96.1%;
+    --level-o-foreground: 150 60% 20%;
   }
   .dark {
     --background: 0 0% 3.9%;
@@ -95,6 +115,26 @@ body {
     --level-d-foreground: 25 95% 98%;
     --level-e: 340 95% 12%;
     --level-e-foreground: 340 95% 98%;
+    --level-f: 190 95% 12%;
+    --level-f-foreground: 190 95% 98%;
+    --level-g: 220 85% 12%;
+    --level-g-foreground: 220 85% 98%;
+    --level-h: 250 75% 12%;
+    --level-h-foreground: 250 75% 98%;
+    --level-i: 280 65% 12%;
+    --level-i-foreground: 280 65% 98%;
+    --level-j: 310 55% 12%;
+    --level-j-foreground: 310 55% 98%;
+    --level-k: 0 95% 12%;
+    --level-k-foreground: 0 95% 98%;
+    --level-l: 60 90% 12%;
+    --level-l-foreground: 60 90% 98%;
+    --level-m: 90 80% 12%;
+    --level-m-foreground: 90 80% 98%;
+    --level-n: 120 70% 12%;
+    --level-n-foreground: 120 70% 98%;
+    --level-o: 150 60% 12%;
+    --level-o-foreground: 150 60% 98%;
   }
 }
 

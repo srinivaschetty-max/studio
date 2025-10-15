@@ -1,18 +1,26 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { getSlots } from '@/lib/data';
 import type { ParkingSlot } from '@/lib/types';
 import { SlotCard } from './slot-card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AlertTriangle } from 'lucide-react';
 import { Skeleton } from './ui/skeleton';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 export function SlotGrid() {
   const [slots, setSlots] = useState<ParkingSlot[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [now, setNow] = useState(new Date());
+  const [selectedLevel, setSelectedLevel] = useState<string>('all');
 
   useEffect(() => {
     const fetchData = async () => {
@@ -29,20 +37,28 @@ export function SlotGrid() {
     };
 
     fetchData();
-
-    // No more polling, just update the timer for duration display
-    const timerInterval = setInterval(() => setNow(new Date()), 1000); // Update 'now' every second for timers
-
-    return () => {
-      clearInterval(timerInterval);
-    };
+    const interval = setInterval(() => setNow(new Date()), 1000); // For timer updates
+    return () => clearInterval(interval);
   }, []);
+
+  const levels = useMemo(() => {
+    const levelSet = new Set(slots.map(slot => slot.id.split('-')[0]));
+    return ['all', ...Array.from(levelSet).sort()];
+  }, [slots]);
+
+  const filteredSlots = useMemo(() => {
+    if (selectedLevel === 'all') {
+      return slots;
+    }
+    return slots.filter(slot => slot.id.startsWith(selectedLevel + '-'));
+  }, [slots, selectedLevel]);
 
   if (loading) {
     return (
       <>
         <div className="mb-4 flex items-center gap-4">
-            <Skeleton className="h-8 w-48" />
+          <Skeleton className="h-10 w-48" />
+          <Skeleton className="h-10 w-32" />
         </div>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
           {Array.from({ length: 18 }).map((_, i) => (
@@ -63,18 +79,33 @@ export function SlotGrid() {
     );
   }
 
-  const freeSlots = slots.filter(slot => slot.status === 'Free').length;
-  const totalSlots = slots.length;
+  const freeSlots = filteredSlots.filter(slot => slot.status === 'Free').length;
+  const totalSlots = filteredSlots.length;
 
   return (
     <>
-      <div className="mb-4">
+      <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <h2 className="text-xl font-semibold text-foreground">
           {freeSlots} <span className="text-base font-normal text-muted-foreground">/ {totalSlots} slots available</span>
         </h2>
+        <div className="flex items-center gap-2">
+          <label className="text-sm font-medium">Filter by Level:</label>
+          <Select value={selectedLevel} onValueChange={setSelectedLevel}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Select Level" />
+            </SelectTrigger>
+            <SelectContent>
+              {levels.map(level => (
+                <SelectItem key={level} value={level}>
+                  {level === 'all' ? 'All Levels' : `Level ${level}`}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-        {slots.map(slot => (
+        {filteredSlots.map(slot => (
           <SlotCard key={slot.id} slot={slot} now={now} />
         ))}
       </div>

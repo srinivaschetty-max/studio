@@ -18,6 +18,16 @@ const levelColorClasses: Record<string, { bg: string; text: string }> = {
   C: { bg: 'bg-[hsl(var(--level-c))]', text: 'text-[hsl(var(--level-c-foreground))]' },
   D: { bg: 'bg-[hsl(var(--level-d))]', text: 'text-[hsl(var(--level-d-foreground))]' },
   E: { bg: 'bg-[hsl(var(--level-e))]', text: 'text-[hsl(var(--level-e-foreground))]' },
+  F: { bg: 'bg-[hsl(var(--level-f))]', text: 'text-[hsl(var(--level-f-foreground))]' },
+  G: { bg: 'bg-[hsl(var(--level-g))]', text: 'text-[hsl(var(--level-g-foreground))]' },
+  H: { bg: 'bg-[hsl(var(--level-h))]', text: 'text-[hsl(var(--level-h-foreground))]' },
+  I: { bg: 'bg-[hsl(var(--level-i))]', text: 'text-[hsl(var(--level-i-foreground))]' },
+  J: { bg: 'bg-[hsl(var(--level-j))]', text: 'text-[hsl(var(--level-j-foreground))]' },
+  K: { bg: 'bg-[hsl(var(--level-k))]', text: 'text-[hsl(var(--level-k-foreground))]' },
+  L: { bg: 'bg-[hsl(var(--level-l))]', text: 'text-[hsl(var(--level-l-foreground))]' },
+  M: { bg: 'bg-[hsl(var(--level-m))]', text: 'text-[hsl(var(--level-m-foreground))]' },
+  N: { bg: 'bg-[hsl(var(--level-n))]', text: 'text-[hsl(var(--level-n-foreground))]' },
+  O: { bg: 'bg-[hsl(var(--level-o))]', text: 'text-[hsl(var(--level-o-foreground))]' },
 };
 
 
