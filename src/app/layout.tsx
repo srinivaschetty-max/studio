@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'SmartPark AI',
+  title: 'Sortr',
   description: 'Real-time monitoring and management of parking spaces.',
 };
 

@@ -9,7 +9,7 @@ export function Header() {
         <Link href="/" className="flex items-center gap-2">
           <CarFront className="h-6 w-6 text-primary" />
           <span className="font-bold text-xl text-foreground">
-            SmartPark AI
+            Sortr
           </span>
         </Link>
         <div className="ml-auto flex items-center gap-2">
