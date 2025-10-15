@@ -1,15 +1,23 @@
 import type { ParkingSlot } from '@/lib/types';
 
-let slots: ParkingSlot[] = Array.from({ length: 20 }, (_, i) => {
-  const isOccupied = Math.random() > 0.6;
-  return {
-    id: `A-${String(i + 1).padStart(2, '0')}`,
-    status: isOccupied ? 'Occupied' : 'Free',
-    occupiedSince: isOccupied
-      ? new Date(Date.now() - Math.random() * 8 * 60 * 60 * 1000).toISOString()
-      : undefined,
-  };
-});
+// Let's create a more structured parking lot with levels
+const levels = ['A', 'B', 'C', 'D', 'E'];
+const slotsPerLevel = 20;
+let slots: ParkingSlot[] = [];
+
+for (const level of levels) {
+    for (let i = 1; i <= slotsPerLevel; i++) {
+        const isOccupied = Math.random() > 0.6;
+        slots.push({
+            id: `${level}-${String(i).padStart(2, '0')}`,
+            status: isOccupied ? 'Occupied' : 'Free',
+            occupiedSince: isOccupied
+              ? new Date(Date.now() - Math.random() * 8 * 60 * 60 * 1000).toISOString()
+              : undefined,
+        });
+    }
+}
+
 
 // Simulate real-time updates
 setInterval(() => {

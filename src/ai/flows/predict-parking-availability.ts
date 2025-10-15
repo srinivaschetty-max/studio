@@ -17,6 +17,7 @@ const PredictParkingAvailabilityInputSchema = z.object({
     .string()
     .datetime()
     .describe('The timestamp for which to predict parking availability (ISO format).'),
+  currentStatus: z.enum(['Free', 'Occupied']).describe('The current status of the parking slot.'),
 });
 export type PredictParkingAvailabilityInput = z.infer<
   typeof PredictParkingAvailabilityInputSchema
@@ -47,14 +48,18 @@ const predictParkingAvailabilityPrompt = ai.definePrompt({
   name: 'predictParkingAvailabilityPrompt',
   input: {schema: PredictParkingAvailabilityInputSchema},
   output: {schema: PredictParkingAvailabilityOutputSchema},
-  prompt: `You are an AI assistant specialized in predicting parking availability based on historical data.
+  prompt: `You are an AI assistant specialized in predicting parking availability.
 
-  Given the following parking slot ID and timestamp, predict whether the slot will be available or occupied.
+  Given the following parking slot ID, its current status, and a future timestamp, predict whether the slot will be available or occupied.
 
   Slot ID: {{{slotId}}}
-  Timestamp: {{{timestamp}}}
+  Current Status: {{{currentStatus}}}
+  Timestamp for Prediction: {{{timestamp}}}
 
-  Consider historical parking data, time of day, day of the week, and any relevant patterns to make your prediction.
+  - If the current status is 'Occupied', it's less likely to become free soon, but consider typical parking durations.
+  - If the current status is 'Free', it's likely to remain free in the short term, but could become occupied later.
+  - Consider historical parking data, time of day, day of the week, and any relevant patterns to make your prediction.
+  - A slot that is currently occupied is more likely to be occupied in the near future. A free slot is more likely to be free.
 
   Return your prediction with a confidence level (0 to 1) and a brief explanation of your reasoning.
 
