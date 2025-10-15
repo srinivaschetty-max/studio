@@ -2,7 +2,7 @@ import type { ParkingSlot } from '@/lib/types';
 
 // Let's create a more structured parking lot with levels
 const levels = ['A', 'B', 'C'];
-const slotsPerLevel = 150;
+const slotsPerLevel = 50;
 let slots: ParkingSlot[] = [];
 
 // This function is only run once to initialize the slots
