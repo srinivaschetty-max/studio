@@ -1,22 +1,29 @@
 import type { ParkingSlot } from '@/lib/types';
 
 // Let's create a more structured parking lot with levels
-const levels = ['A', 'B', 'C', 'D', 'E'];
+const levels = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
 const slotsPerLevel = 20;
 let slots: ParkingSlot[] = [];
 
-for (const level of levels) {
-    for (let i = 1; i <= slotsPerLevel; i++) {
-        const isOccupied = Math.random() > 0.6;
-        slots.push({
-            id: `${level}-${String(i).padStart(2, '0')}`,
-            status: isOccupied ? 'Occupied' : 'Free',
-            occupiedSince: isOccupied
-              ? new Date(Date.now() - Math.random() * 8 * 60 * 60 * 1000).toISOString()
-              : undefined,
-        });
+// This function is only run once to initialize the slots
+function initializeSlots() {
+    if (slots.length > 0) return;
+
+    for (const level of levels) {
+        for (let i = 1; i <= slotsPerLevel; i++) {
+            const isOccupied = Math.random() > 0.6;
+            slots.push({
+                id: `${level}-${String(i).padStart(2, '0')}`,
+                status: isOccupied ? 'Occupied' : 'Free',
+                occupiedSince: isOccupied
+                  ? new Date(Date.now() - Math.random() * 8 * 60 * 60 * 1000).toISOString()
+                  : undefined,
+            });
+        }
     }
 }
+
+initializeSlots();
 
 
 // Simulate real-time updates

@@ -14,26 +14,26 @@ export function SlotGrid() {
   const [error, setError] = useState<string | null>(null);
   const [now, setNow] = useState(new Date());
 
-  const fetchData = async () => {
-    try {
-      if(slots.length === 0) setLoading(true);
-      const data = await getSlots();
-      setSlots(data);
-      setError(null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'An unknown error occurred.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const data = await getSlots();
+        setSlots(data);
+        setError(null);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'An unknown error occurred.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
     fetchData();
-    const pollInterval = setInterval(fetchData, 5000); // Poll every 5 seconds for updates
+
+    // No more polling, just update the timer for duration display
     const timerInterval = setInterval(() => setNow(new Date()), 1000); // Update 'now' every second for timers
 
     return () => {
-      clearInterval(pollInterval);
       clearInterval(timerInterval);
     };
   }, []);
@@ -45,7 +45,7 @@ export function SlotGrid() {
             <Skeleton className="h-8 w-48" />
         </div>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-          {Array.from({ length: 12 }).map((_, i) => (
+          {Array.from({ length: 18 }).map((_, i) => (
             <Skeleton key={i} className="h-32 rounded-lg" />
           ))}
         </div>
