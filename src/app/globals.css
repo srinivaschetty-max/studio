@@ -41,6 +41,16 @@ body {
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+    --level-a: 210 40% 96.1%;
+    --level-a-foreground: 210 40% 20%;
+    --level-b: 142 76% 96.1%;
+    --level-b-foreground: 142 76% 20%;
+    --level-c: 48 95% 96.1%;
+    --level-c-foreground: 48 95% 20%;
+    --level-d: 25 95% 96.1%;
+    --level-d-foreground: 25 95% 20%;
+    --level-e: 340 95% 96.1%;
+    --level-e-foreground: 340 95% 20%;
   }
   .dark {
     --background: 0 0% 3.9%;
@@ -75,6 +85,16 @@ body {
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+    --level-a: 210 40% 12%;
+    --level-a-foreground: 210 40% 98%;
+    --level-b: 142 76% 12%;
+    --level-b-foreground: 142 76% 98%;
+    --level-c: 48 95% 12%;
+    --level-c-foreground: 48 95% 98%;
+    --level-d: 25 95% 12%;
+    --level-d-foreground: 25 95% 98%;
+    --level-e: 340 95% 12%;
+    --level-e-foreground: 340 95% 98%;
   }
 }
 

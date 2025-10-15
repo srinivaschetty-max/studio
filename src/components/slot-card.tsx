@@ -12,6 +12,15 @@ type SlotCardProps = {
   now: Date;
 };
 
+const levelColorClasses: Record<string, { bg: string; text: string }> = {
+  A: { bg: 'bg-[hsl(var(--level-a))]', text: 'text-[hsl(var(--level-a-foreground))]' },
+  B: { bg: 'bg-[hsl(var(--level-b))]', text: 'text-[hsl(var(--level-b-foreground))]' },
+  C: { bg: 'bg-[hsl(var(--level-c))]', text: 'text-[hsl(var(--level-c-foreground))]' },
+  D: { bg: 'bg-[hsl(var(--level-d))]', text: 'text-[hsl(var(--level-d-foreground))]' },
+  E: { bg: 'bg-[hsl(var(--level-e))]', text: 'text-[hsl(var(--level-e-foreground))]' },
+};
+
+
 export function SlotCard({ slot, now }: SlotCardProps) {
   const isOccupied = slot.status === 'Occupied';
 
@@ -19,6 +28,9 @@ export function SlotCard({ slot, now }: SlotCardProps) {
     isOccupied && slot.occupiedSince
       ? formatDistanceStrict(new Date(slot.occupiedSince), now)
       : 'N/A';
+      
+  const level = slot.id.split('-')[0];
+  const colorClass = levelColorClasses[level] || { bg: 'bg-card', text: 'text-card-foreground' };
 
   return (
     <Link href={`/slot/${slot.id}`} className="block">
@@ -26,8 +38,8 @@ export function SlotCard({ slot, now }: SlotCardProps) {
         className={cn(
           'h-full transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg',
           isOccupied
-            ? 'bg-card text-card-foreground'
-            : 'bg-primary text-primary-foreground'
+            ? 'bg-card text-card-foreground border-destructive/50'
+            : `${colorClass.bg} ${colorClass.text}`
         )}
       >
         <CardHeader className="flex-row items-center justify-between space-y-0 pb-2">
