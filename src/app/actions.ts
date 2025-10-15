@@ -41,7 +41,7 @@ export async function getPrediction(
 
     const [hours, minutes] = time.split(':').map(Number);
     const combinedDateTime = new Date(date);
-    combinedDateTime.setUTCHours(hours, minutes, 0, 0);
+    combinedDateTime.setHours(hours, minutes, 0, 0);
 
     if (isNaN(combinedDateTime.getTime())) {
       return { error: 'Invalid date or time format.' };
