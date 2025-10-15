@@ -20,7 +20,12 @@ export function SlotGrid() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [now, setNow] = useState(new Date());
-  const [selectedLevel, setSelectedLevel] = useState<string>('all');
+  const [selectedLevel, setSelectedLevel] = useState<string>('');
+
+  const levels = useMemo(() => {
+    const levelSet = new Set(slots.map(slot => slot.id.split('-')[0]));
+    return Array.from(levelSet).sort();
+  }, [slots]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -28,6 +33,10 @@ export function SlotGrid() {
         setLoading(true);
         const data = await getSlots();
         setSlots(data);
+        const initialLevels = Array.from(new Set(data.map(slot => slot.id.split('-')[0]))).sort();
+        if (initialLevels.length > 0) {
+          setSelectedLevel(initialLevels[0]);
+        }
         setError(null);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'An unknown error occurred.');
@@ -41,13 +50,8 @@ export function SlotGrid() {
     return () => clearInterval(interval);
   }, []);
 
-  const levels = useMemo(() => {
-    const levelSet = new Set(slots.map(slot => slot.id.split('-')[0]));
-    return ['all', ...Array.from(levelSet).sort()];
-  }, [slots]);
-
   const filteredSlots = useMemo(() => {
-    if (selectedLevel === 'all') {
+    if (!selectedLevel) {
       return slots;
     }
     return slots.filter(slot => slot.id.startsWith(selectedLevel + '-'));
@@ -97,7 +101,7 @@ export function SlotGrid() {
             <SelectContent>
               {levels.map(level => (
                 <SelectItem key={level} value={level}>
-                  {level === 'all' ? 'All Levels' : `Level ${level}`}
+                  {`Level ${level}`}
                 </SelectItem>
               ))}
             </SelectContent>
