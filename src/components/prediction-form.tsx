@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useEffect } from 'react';
+import { useActionState, useEffect, useState } from 'react';
 import { getPrediction } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -22,6 +22,7 @@ const initialState = {};
 export function PredictionForm({ slotId }: PredictionFormProps) {
   const [state, formAction] = useActionState(getPrediction, initialState);
   const { toast } = useToast();
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>();
   
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -40,6 +41,7 @@ export function PredictionForm({ slotId }: PredictionFormProps) {
     <Card>
       <form action={formAction}>
         <input type="hidden" name="slotId" value={slotId} />
+        {selectedDate && <input type="hidden" name="date" value={selectedDate.toISOString()} />}
         <CardHeader>
           <CardTitle>Predict Availability</CardTitle>
           <CardDescription>
@@ -56,17 +58,18 @@ export function PredictionForm({ slotId }: PredictionFormProps) {
                     variant={'outline'}
                     className={cn(
                       'w-full justify-start text-left font-normal',
-                      !state?.date && 'text-muted-foreground'
+                      !selectedDate && 'text-muted-foreground'
                     )}
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
-                    {state?.date ? format(new Date(state.date), 'PPP') : <span>Pick a date</span>}
+                    {selectedDate ? format(selectedDate, 'PPP') : <span>Pick a date</span>}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0">
                   <Calendar
                     mode="single"
-                    name="date"
+                    selected={selectedDate}
+                    onSelect={setSelectedDate}
                     disabled={(date) => date < today}
                     initialFocus
                   />
