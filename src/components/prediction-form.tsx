@@ -109,7 +109,7 @@ export function PredictionForm({ slotId }: PredictionFormProps) {
               </p>
             </div>
             <p className="text-sm">
-              For time: <span className="font-medium">{new Date(state.timestamp!).toLocaleString()}</span>
+              For time: <span className="font-medium">{format(new Date(state.timestamp!), 'PPP p')}</span>
             </p>
             <p className="text-sm">
               Confidence: <span className="font-medium">{(state.result.confidence * 100).toFixed(0)}%</span>
